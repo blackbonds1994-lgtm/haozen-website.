@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -358,7 +359,6 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
             <article className="accessoryCard" key={item.name}>
               <img src={item.image} alt={item.name} />
               <h3>{item.name}</h3>
-
             </article>
           ))}
         </div>
@@ -1435,17 +1435,31 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
         }
 
         @media (max-width: 750px) {
+          .announcement {
+            padding: 9px 5px;
+            font-size: 8px;
+            letter-spacing: 1.3px;
+          }
+
           .header {
             min-height: 68px;
-            padding: 0 5%;
+            padding: 0 4%;
+            gap: 10px;
           }
 
           .logo {
-            font-size: 24px;
+            font-size: 23px;
+            letter-spacing: 3px;
           }
 
           .menuButton {
             display: block;
+            padding: 5px;
+          }
+
+          .cartButton {
+            padding: 10px 11px;
+            font-size: 9px;
           }
 
           .nav {
@@ -1458,70 +1472,290 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
             padding: 25px;
             flex-direction: column;
             gap: 22px;
+            border-top: 1px solid #c4a36655;
+            border-bottom: 1px solid #c4a366;
           }
 
           .nav.open {
             display: flex;
           }
 
+          .nav a {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+          }
+
           .hero {
             grid-template-columns: 1fr;
-            padding: 55px 7%;
+            gap: 28px;
+            padding: 48px 6%;
+            text-align: center;
+          }
+
+          .hero h1 {
+            font-size: clamp(34px, 9vw, 48px);
+          }
+
+          .heroText {
+            margin: 0 auto 25px;
+            font-size: 13px;
           }
 
           .heroImage img {
-            max-height: 330px;
+            max-height: 300px;
+          }
+
+          .heroImage p {
+            font-size: 8px;
+            letter-spacing: 2px;
           }
 
           .benefits {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 25px 4%;
           }
 
-          .products {
-            grid-template-columns: 1fr;
-            max-width: 430px;
+          .benefits span {
+            font-size: 21px;
           }
 
-          .accessoryGrid {
-            grid-template-columns: repeat(2, 1fr);
+          .benefits h3 {
+            font-size: 8px;
+            line-height: 1.5;
+            letter-spacing: 1px;
           }
 
-          .galleryGrid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 9px;
+          .benefits p {
+            font-size: 10px;
+            line-height: 1.5;
           }
 
           .collection,
           .accessories,
           .gallerySection {
-            padding: 60px 6%;
+            padding: 55px 4%;
+            background: #11110f;
+            color: #f5f1e8;
+          }
+
+          .sectionHeading {
+            margin-bottom: 27px;
           }
 
           .sectionHeading h2 {
-            font-size: 27px;
+            font-size: 26px;
+            line-height: 1.3;
+            color: #f5f1e8;
+          }
+
+          .sectionHeading > p:last-child {
+            color: #aaa49a;
+            line-height: 1.7;
+          }
+
+          .products {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 100%;
+          }
+
+          .productCard {
+            min-width: 0;
+            background: #1d1c18;
+            border: 1px solid #c4a36655;
+          }
+
+          .productImage {
+            height: 165px;
+            padding: 8px;
+            background: #24221d;
+          }
+
+          .productImage img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
+
+          .tag {
+            top: 7px;
+            left: 7px;
+            padding: 5px 6px;
+            font-size: 6px;
+            letter-spacing: 0.5px;
+          }
+
+          .productInfo {
+            padding: 12px 10px;
+          }
+
+          .productInfo h3 {
+            font-size: 13px;
+            line-height: 1.4;
+            letter-spacing: 0.8px;
+            color: #f5f1e8;
+          }
+
+          .productInfo p {
+            min-height: 48px;
+            font-size: 10px;
+            line-height: 1.5;
+            color: #aaa49a;
+          }
+
+          .productBottom {
+            padding-top: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+          }
+
+          .productBottom strong {
+            font-size: 18px;
+            color: #c4a366;
+          }
+
+          .orderButton {
+            padding: 10px 12px;
+            font-size: 9px;
+            letter-spacing: 1px;
+          }
+
+          .notice {
+            color: #aaa49a;
+            line-height: 1.7;
+            padding: 0 8px;
+          }
+
+          .accessoryGrid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+          }
+
+          .accessoryCard {
+            padding: 12px;
+            background: #1d1c18;
+            color: #f5f1e8;
+            border: 1px solid #c4a36655;
+          }
+
+          .accessoryCard img {
+            height: 145px;
+            object-fit: contain;
+          }
+
+          .accessoryCard h3 {
+            font-size: 13px;
+            color: #f5f1e8;
+          }
+
+          .galleryGrid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+          }
+
+          .galleryItem {
+            min-width: 0;
+          }
+
+          .galleryEnquiryLink {
+            font-size: 8px;
+            padding: 10px 5px;
+          }
+
+          .story {
+            padding: 65px 7%;
+          }
+
+          .story h2 {
+            font-size: 29px;
+          }
+
+          .story > p:not(.eyebrow) {
+            font-size: 12px;
+          }
+
+          .contactSection {
+            padding: 60px 6%;
+            background: #11110f;
+            color: #f5f1e8;
           }
 
           .contactSection h2 {
-            font-size: 29px;
+            font-size: 28px;
+          }
+
+          .contactSection > p:not(.eyebrow) {
+            color: #aaa49a;
+          }
+
+          .contactForm input,
+          .contactForm textarea {
+            background: #1d1c18;
+            color: #f5f1e8;
+            border-color: #c4a36666;
+          }
+
+          .contactForm input::placeholder,
+          .contactForm textarea::placeholder {
+            color: #aaa49a;
           }
 
           .cartDrawer {
             padding: 18px;
           }
-        }
-
-        @media (max-width: 380px) {
-          .accessoryGrid {
-            grid-template-columns: 1fr;
-          }
 
           .cartItem {
-            gap: 8px;
+            gap: 9px;
           }
 
           .cartItem > img {
             width: 65px;
             height: 65px;
+          }
+
+          .floatingBag {
+            right: 12px;
+            bottom: 12px;
+            padding: 13px 16px;
+          }
+
+          .footerLinks {
+            gap: 18px;
+          }
+        }
+
+        @media (max-width: 380px) {
+          .products {
+            gap: 8px;
+          }
+
+          .productImage {
+            height: 140px;
+          }
+
+          .productInfo {
+            padding: 10px 8px;
+          }
+
+          .productInfo h3 {
+            font-size: 12px;
+          }
+
+          .productBottom strong {
+            font-size: 16px;
+          }
+
+          .orderButton {
+            padding: 9px 10px;
+          }
+
+          .accessoryGrid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .accessoryCard img {
+            height: 120px;
           }
         }
       `}</style>
