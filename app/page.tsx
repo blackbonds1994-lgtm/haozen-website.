@@ -1,75 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-
-const WHATSAPP_NUMBER = "855966879169";
-
-const whatsappLink = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-type Product = {
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-  imageAlt: string;
-  tag: string;
-};
+import { productPath, products, type Product } from "@/lib/products";
+import { whatsappLink } from "@/lib/whatsapp";
 
 type CartItem = Product & {
   quantity: number;
 };
-
-const products: Product[] = [
-  {
-    name: "HAOZEN PRO",
-    description: "A pet grooming vacuum system for managing loose hair during grooming.",
-    price: 249,
-    image: "/products/Pet-Grooming-Vacuum-Cleaner.jpg",
-    imageAlt: "Pet grooming vacuum and attachments on display stands",
-    tag: "FEATURED",
-  },
-  {
-    name: "HAOZEN ONE",
-    description: "A cordless pet vacuum for picking up loose hair between grooming sessions.",
-    price: 199,
-    image: "/products/cordless-pet-vacuum1.webp",
-    imageAlt: "White cordless pet vacuum with brush attachments",
-    tag: "EVERYDAY CARE",
-  },
-  {
-    name: "HAOZEN CLEAN",
-    description: "A pet vacuum system for cleaning up loose hair as part of your grooming routine.",
-    price: 229,
-    image: "/products/Pet-Vacuum-Cleaner.png",
-    imageAlt: "Pet vacuum with a clear canister, hose, and grooming attachments",
-    tag: "PET CARE",
-  },
-  {
-    name: "HAOZEN PRO EDITION",
-    description: "A pet grooming kit that brings brushes, scissors, and other tools together.",
-    price: 249,
-    image: "/products/haozen-pro.jpg",
-    imageAlt: "Open grooming kit with scissors, brushes, and other tools arranged inside",
-    tag: "HAOZEN COLLECTION",
-  },
-  {
-    name: "PET GROOMING SYSTEM",
-    description: "A pet grooming system with attachments for your regular coat-care routine.",
-    price: 229,
-    image: "/products/a0aa7d70-9b01-4511-bfa8-d425906f2ba6.jpg",
-    imageAlt: "Pet grooming system with a flexible hose and attachments laid out below",
-    tag: "GROOMING",
-  },
-  {
-    name: "PET HAIR CARE",
-    description: "Grooming equipment for everyday dog hair care and loose-hair cleanup.",
-    price: 199,
-    image: "/products/Pet-Grooming-Vacuum-Cleaner.jpg",
-    imageAlt: "Pet grooming vacuum and attachments on display stands",
-    tag: "PET ESSENTIALS",
-  },
-];
 
 const accessories = [
   {
@@ -443,7 +381,15 @@ Please assist me. Thank you.`;
               </div>
 
               <div className="productInfo">
-                <h3>{product.name}</h3>
+                <h3>
+                  {product.slug ? (
+                    <Link href={productPath(product.slug)} className="productNameLink">
+                      {product.name}
+                    </Link>
+                  ) : (
+                    product.name
+                  )}
+                </h3>
 
                 <p>{product.description}</p>
 
@@ -1108,6 +1054,16 @@ Please assist me. Thank you.`;
           font-family: Georgia, serif;
           letter-spacing: 2px;
           font-size: 19px;
+        }
+
+        .productNameLink {
+          text-decoration: underline;
+          text-decoration-color: #c4a366;
+          text-underline-offset: 4px;
+        }
+
+        .productNameLink:hover {
+          color: #8b6a31;
         }
 
         .productInfo p {
