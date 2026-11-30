@@ -12,6 +12,7 @@ type Product = {
   description: string;
   price: number;
   image: string;
+  imageAlt: string;
   tag: string;
 };
 
@@ -22,44 +23,50 @@ type CartItem = Product & {
 const products: Product[] = [
   {
     name: "HAOZEN PRO",
-    description: "Complete pet grooming vacuum system.",
+    description: "A pet grooming vacuum system for managing loose hair during grooming.",
     price: 249,
     image: "/products/Pet-Grooming-Vacuum-Cleaner.jpg",
+    imageAlt: "Pet grooming vacuum and attachments on display stands",
     tag: "FEATURED",
   },
   {
     name: "HAOZEN ONE",
-    description: "Cordless cleaning for everyday pet hair.",
+    description: "A cordless pet vacuum for picking up loose hair between grooming sessions.",
     price: 199,
     image: "/products/cordless-pet-vacuum1.webp",
+    imageAlt: "White cordless pet vacuum with brush attachments",
     tag: "EVERYDAY CARE",
   },
   {
     name: "HAOZEN CLEAN",
-    description: "A versatile pet vacuum cleaning system.",
+    description: "A pet vacuum system for cleaning up loose hair as part of your grooming routine.",
     price: 229,
     image: "/products/Pet-Vacuum-Cleaner.png",
+    imageAlt: "Pet vacuum with a clear canister, hose, and grooming attachments",
     tag: "PET CARE",
   },
   {
     name: "HAOZEN PRO EDITION",
-    description: "Explore our featured HAOZEN grooming product.",
+    description: "A pet grooming kit that brings brushes, scissors, and other tools together.",
     price: 249,
     image: "/products/haozen-pro.jpg",
+    imageAlt: "Open grooming kit with scissors, brushes, and other tools arranged inside",
     tag: "HAOZEN COLLECTION",
   },
   {
     name: "PET GROOMING SYSTEM",
-    description: "Discover another option for your pet-care routine.",
+    description: "A pet grooming system with attachments for your regular coat-care routine.",
     price: 229,
     image: "/products/a0aa7d70-9b01-4511-bfa8-d425906f2ba6.jpg",
+    imageAlt: "Pet grooming system with a flexible hose and attachments laid out below",
     tag: "GROOMING",
   },
   {
     name: "PET HAIR CARE",
-    description: "Practical equipment for everyday pet care.",
+    description: "Grooming equipment for everyday dog hair care and loose-hair cleanup.",
     price: 199,
     image: "/products/Pet-Grooming-Vacuum-Cleaner.jpg",
+    imageAlt: "Pet grooming vacuum and attachments on display stands",
     tag: "PET ESSENTIALS",
   },
 ];
@@ -68,42 +75,106 @@ const accessories = [
   {
     name: "Grooming Brush",
     image: "/products/Double-Sided-Pet-Grooming-Brus1.webp",
+    imageAlt: "Green and black double-sided grooming brush with its brush heads",
   },
   {
     name: "Pet Hair Dryer",
     image: "/products/pet-hair-dryer.png",
+    imageAlt: "White pet hair dryer with a flexible hose and separate nozzles",
   },
   {
     name: "Dematting Comb",
     image: "/products/Pet-Dematting-Comb1.jpg",
+    imageAlt: "Three green dematting combs with different tooth shapes",
   },
   {
     name: "Grooming Scissors",
     image: "/products/Pet-Grooming-Thinning-Scissor1.jpg",
+    imageAlt: "Silver grooming thinning scissors with blue finger rings",
   },
 ];
 
 const gallery = [
-  "/products/photo_2026-11-20_22-44-50.jpg",
-  "/products/photo_2026-11-20_22-45-35.jpg",
-  "/products/photo_2026-11-20_22-46-00.jpg",
-  "/products/photo_2026-11-20_22-46-46.jpg",
-  "/products/photo_2026-11-20_22-46-57.jpg",
-  "/products/photo_2026-11-21_07-58-52.jpg",
-  "/products/photo_2026-11-21_08-00-39.jpg",
-  "/products/photo_2026-11-21_08-00-45.jpg",
-  "/products/photo_2026-11-21_08-00-54.jpg",
-  "/products/photo_2026-11-21_08-01-05.jpg",
-  "/products/photo_2026-11-21_08-01-16.jpg",
-  "/products/photo_2026-11-21_08-01-25.jpg",
-  "/products/photo_2026-11-21_08-01-38.jpg",
-  "/products/photo_2026-11-21_08-04-05.jpg",
-  "/products/photo_2026-11-21_08-04-18.jpg",
-  "/products/photo_2026-11-21_08-04-32.jpg",
-  "/products/photo_2026-11-21_08-12-08.jpg",
-  "/products/web design.jpg",
-  "/products/web oet 4.jpg",
-  "/products/web pet 3.jpg",
+  {
+    image: "/products/photo_2026-11-20_22-44-50.jpg",
+    imageAlt: "Pet grooming vacuum with a flexible hose and a row of attachments",
+  },
+  {
+    image: "/products/photo_2026-11-20_22-45-35.jpg",
+    imageAlt: "Dog beside a handheld pet vacuum and its attachments",
+  },
+  {
+    image: "/products/photo_2026-11-20_22-46-00.jpg",
+    imageAlt: "Pet grooming vacuum attachments arranged in a row",
+  },
+  {
+    image: "/products/photo_2026-11-20_22-46-46.jpg",
+    imageAlt: "White cat beside a pet grooming vacuum against an orange backdrop",
+  },
+  {
+    image: "/products/photo_2026-11-20_22-46-57.jpg",
+    imageAlt: "Pet grooming vacuum with its hose and a stand holding attachments",
+  },
+  {
+    image: "/products/photo_2026-11-21_07-58-52.jpg",
+    imageAlt: "Blue pet water dispenser and pink dry-food dispenser",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-00-39.jpg",
+    imageAlt: "Cat wearing a purple harness and leash",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-00-45.jpg",
+    imageAlt: "Pink and white pet nail scissors next to their packaging",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-00-54.jpg",
+    imageAlt: "Paw balm with a pink label beside a close-up of a pet paw",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-01-05.jpg",
+    imageAlt: "Foaming paw cleaner bottle with a brush applicator",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-01-16.jpg",
+    imageAlt: "Silicone finger toothbrush shown with a cat and dog",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-01-25.jpg",
+    imageAlt: "Four handheld pet trimmers in pastel colors beside photos of paws",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-01-38.jpg",
+    imageAlt: "Pet shampoos, paw soap, and other pet care products on a wood surface",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-04-05.jpg",
+    imageAlt: "Pet grooming tools and coat care products arranged on a table",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-04-18.jpg",
+    imageAlt: "Dog beside a set of grooming brushes, combs, and scissors",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-04-32.jpg",
+    imageAlt: "Pet grooming brush, scissors, comb, and trimmer on a green mat",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-12-08.jpg",
+    imageAlt: "Pet grooming brush, scissors, comb, and trimmer on a green mat",
+  },
+  {
+    image: "/products/web design.jpg",
+    imageAlt: "Person using a slicker brush on a dog beside a pet grooming vacuum",
+  },
+  {
+    image: "/products/web oet 4.jpg",
+    imageAlt: "Handheld pet hair remover being used on a sofa cushion",
+  },
+  {
+    image: "/products/web pet 3.jpg",
+    imageAlt: "Close-up of a deshedding brush being used on a light-colored coat",
+  },
 ];
 
 export default function Home() {
@@ -252,7 +323,7 @@ Please assist me. Thank you.`;
   return (
     <main>
       <div className="announcement">
-        HAOZEN PET GROOMING • SHIPPING AVAILABLE TO EUROPE &amp; USA
+        HAOZEN PET GROOMING • WE SHIP TO THE USA &amp; EUROPE
       </div>
 
       <header className="header">
@@ -303,11 +374,9 @@ Please assist me. Thank you.`;
           </h1>
 
           <p className="heroText">
-            Discover HAOZEN&apos;s collection of pet grooming products, pet
-            grooming vacuum systems, dog grooming equipment and pet
-            hair-care accessories. HAOZEN ships to customers across
-            Europe and the United States. Contact our team to confirm
-            product availability and delivery details for your location.
+            Explore HAOZEN&apos;s premium pet grooming products for everyday
+            dog hair care, from pet grooming vacuums to brushes and combs.
+            HAOZEN ships to customers in the United States and Europe.
           </p>
 
           <a href="#collection" className="goldButton">
@@ -318,7 +387,7 @@ Please assist me. Thank you.`;
         <div className="heroImage">
           <img
             src="/products/HEADER.jpg"
-            alt="HAOZEN premium pet grooming and hair-care product collection"
+            alt="A dog and cat beside a HAOZEN pet grooming vacuum in a living room"
           />
           <p>DISCOVER THE HAOZEN COLLECTION</p>
         </div>
@@ -351,10 +420,9 @@ Please assist me. Thank you.`;
           <h2>PET GROOMING &amp; HAIR CARE PRODUCTS</h2>
 
           <p>
-            Explore HAOZEN pet grooming products, pet grooming vacuum
-            systems, dog grooming equipment, pet hair-care solutions
-            and grooming accessories. Our collection is available to
-            customers in Europe and the United States.
+            Explore professional dog grooming equipment alongside tools
+            for everyday coat care. Compare pet grooming vacuums, cordless
+            vacuums for loose pet hair, and grooming kits.
           </p>
         </div>
 
@@ -369,7 +437,7 @@ Please assist me. Thank you.`;
 
                 <img
                   src={product.image}
-                  alt={`${product.name} pet grooming and hair-care product by HAOZEN`}
+                  alt={product.imageAlt}
                   loading="lazy"
                 />
               </div>
@@ -393,23 +461,17 @@ Please assist me. Thank you.`;
             </article>
           ))}
         </div>
-
-        <p className="notice">
-          Product prices are provisional. Final prices and specifications
-          will be confirmed before launch.
-        </p>
       </section>
 
       <section className="accessories" id="accessories">
         <div className="sectionHeading">
           <p className="eyebrow">THE DETAILS MATTER</p>
 
-          <h2>GROOMING ACCESSORIES</h2>
+          <h2>PET GROOMING ACCESSORIES</h2>
 
           <p>
-            Discover pet grooming brushes, hair dryers, dematting combs
-            and grooming scissors to support your everyday dog and cat
-            grooming routine.
+            Find brushes, pet hair dryers, dematting combs, and grooming
+            scissors to round out your dog or cat&apos;s coat care routine.
           </p>
         </div>
 
@@ -421,7 +483,7 @@ Please assist me. Thank you.`;
             >
               <img
                 src={item.image}
-                alt={`${item.name} for pet grooming and everyday pet care`}
+                alt={item.imageAlt}
                 loading="lazy"
               />
 
@@ -438,16 +500,17 @@ Please assist me. Thank you.`;
           <h2>CARE IN EVERY DETAIL</h2>
 
           <p>
-            Discover more of our pet-care collection and inspiration.
+            See grooming tools, coat care products, and other pet essentials
+            up close. Ask us on WhatsApp about any item in the gallery.
           </p>
         </div>
 
         <div className="galleryGrid">
-          {gallery.map((image, index) => (
+          {gallery.map(({ image, imageAlt }, index) => (
             <div className="galleryItem" key={image}>
               <img
                 src={image}
-                alt={`HAOZEN pet grooming and hair-care collection gallery image ${index + 1}`}
+                alt={imageAlt}
                 loading="lazy"
               />
 
@@ -476,11 +539,10 @@ Please assist me. Thank you.`;
         </h2>
 
         <p>
-          HAOZEN brings together pet grooming products, hair-care
-          equipment and practical accessories for people who care
-          about their pets and their homes. Our collection is available
-          to customers in Europe and the United States, with delivery
-          details confirmed directly by our customer-care team.
+          HAOZEN brings together equipment for grooming your pet and
+          accessories for the care they need between grooming sessions.
+          If you&apos;re ordering from the USA or Europe, our customer-care
+          team can help with delivery questions for your location.
         </p>
 
         <a href="#collection" className="goldButton">
@@ -548,7 +610,7 @@ Please assist me. Thank you.`;
           HAOZEN<span>.</span>
         </a>
 
-        <p>Premium pet grooming and hair-care products. Serving customers in Europe and the USA.</p>
+        <p>Premium pet grooming products. We ship to the USA and Europe.</p>
 
         <div className="footerLinks">
           <a href="#collection">SHOP</a>
@@ -1082,13 +1144,6 @@ Please assist me. Thank you.`;
         .orderButton:hover {
           background: #c4a366;
           color: #171612;
-        }
-
-        .notice {
-          text-align: center;
-          color: #77736b;
-          font-size: 11px;
-          margin-top: 30px;
         }
 
         .accessoryGrid {
@@ -1726,12 +1781,6 @@ Please assist me. Thank you.`;
             padding: 10px 12px;
             font-size: 9px;
             letter-spacing: 1px;
-          }
-
-          .notice {
-            color: #aaa49a;
-            line-height: 1.7;
-            padding: 0 8px;
           }
 
           .accessoryGrid {

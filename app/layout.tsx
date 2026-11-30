@@ -13,6 +13,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = "Premium Pet Grooming Products | HAOZEN";
+const siteDescription =
+  "Shop HAOZEN pet grooming vacuums, dog hair care tools, and grooming accessories. We ship to customers in the United States and Europe.";
+const socialImage = {
+  url: "/products/HEADER.jpg",
+  width: 1200,
+  height: 800,
+  alt: "A dog and cat beside a HAOZEN pet grooming vacuum in a living room",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://hoazen.store"),
 
@@ -21,23 +31,21 @@ export const metadata: Metadata = {
   },
 
   title: {
-    default: "HAOZEN | Premium Pet Grooming & Hair Care",
+    default: siteTitle,
     template: "%s | HAOZEN",
   },
 
-  description:
-    "Discover HAOZEN premium pet grooming and hair care products. Explore innovative grooming solutions, pet care equipment and accessories.",
+  description: siteDescription,
 
   applicationName: "HAOZEN",
 
   keywords: [
     "HAOZEN",
-    "premium pet grooming",
-    "pet grooming products",
-    "pet hair care",
-    "dog grooming equipment",
+    "premium pet grooming products",
+    "professional dog grooming equipment",
+    "pet grooming vacuum",
+    "dog hair care",
     "pet grooming accessories",
-    "professional pet care",
   ],
 
   alternates: {
@@ -48,17 +56,17 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://hoazen.store/",
     siteName: "HAOZEN",
-    title: "HAOZEN | Premium Pet Grooming & Hair Care",
-    description:
-      "Explore premium pet grooming products, hair care solutions and accessories from HAOZEN.",
-    locale: "en",
+    title: siteTitle,
+    description: siteDescription,
+    images: [socialImage],
+    locale: "en_US",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "HAOZEN | Premium Pet Grooming & Hair Care",
-    description:
-      "Discover premium pet grooming products and hair care solutions from HAOZEN.",
+    title: siteTitle,
+    description: siteDescription,
+    images: [socialImage],
   },
 
   robots: {
