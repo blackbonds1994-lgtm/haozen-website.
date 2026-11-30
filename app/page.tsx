@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -177,13 +176,22 @@ export default function Home() {
       return;
     }
 
-    if (!customerName.trim() || !customerContact.trim() || !customerLocation.trim()) {
-      alert("Please enter your name, contact number and delivery location.");
+    if (
+      !customerName.trim() ||
+      !customerContact.trim() ||
+      !customerLocation.trim()
+    ) {
+      alert(
+        "Please enter your name, contact number and delivery location."
+      );
       return;
     }
 
     const orderLines = cartItems
-      .map((item) => `${item.name} x ${item.quantity} = $${item.price * item.quantity}`)
+      .map(
+        (item) =>
+          `${item.name} x ${item.quantity} = $${item.price * item.quantity}`
+      )
       .join("\n");
 
     const message = `Hello HAOZEN, I would like to place an order.
@@ -203,18 +211,38 @@ ${customerNote.trim() || "None"}
 
 Please confirm availability, final pricing and delivery details. Thank you.`;
 
-    window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
+    window.open(
+      whatsappLink(message),
+      "_blank",
+      "noopener,noreferrer"
+    );
   }
 
   function submitCustomerService() {
-    if (!serviceName.trim() || !serviceContact.trim() || !serviceMessage.trim()) {
+    if (
+      !serviceName.trim() ||
+      !serviceContact.trim() ||
+      !serviceMessage.trim()
+    ) {
       alert("Please complete all customer service fields.");
       return;
     }
 
-    const message = `Hello HAOZEN Customer Service,\n\nName: ${serviceName.trim()}\nContact: ${serviceContact.trim()}\n\nMy enquiry:\n${serviceMessage.trim()}\n\nPlease assist me. Thank you.`;
+    const message = `Hello HAOZEN Customer Service,
 
-    window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
+Name: ${serviceName.trim()}
+Contact: ${serviceContact.trim()}
+
+My enquiry:
+${serviceMessage.trim()}
+
+Please assist me. Thank you.`;
+
+    window.open(
+      whatsappLink(message),
+      "_blank",
+      "noopener,noreferrer"
+    );
   }
 
   function closeMenu() {
@@ -224,7 +252,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
   return (
     <main>
       <div className="announcement">
-        THE FUTURE OF PET CARE HAS ARRIVED
+        HAOZEN PET GROOMING • SHIPPING AVAILABLE TO EUROPE &amp; USA
       </div>
 
       <header className="header">
@@ -235,13 +263,16 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
         <button
           className="menuButton"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
         >
           ☰
         </button>
 
-        <nav className={menuOpen ? "nav open" : "nav"}>
+        <nav
+          className={menuOpen ? "nav open" : "nav"}
+          aria-label="Main navigation"
+        >
           <a href="#home" onClick={closeMenu}>HOME</a>
           <a href="#collection" onClick={closeMenu}>COLLECTION</a>
           <a href="#accessories" onClick={closeMenu}>ACCESSORIES</a>
@@ -253,6 +284,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
         <button
           className="cartButton"
           onClick={() => setCartOpen(true)}
+          aria-label={`Open shopping bag with ${cartCount} items`}
         >
           BAG ({cartCount})
         </button>
@@ -260,17 +292,22 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
 
       <section className="hero" id="home">
         <div className="heroContent">
-          <p className="eyebrow">PREMIUM PET CARE TECHNOLOGY</p>
+          <p className="eyebrow">
+            PREMIUM PET CARE TECHNOLOGY
+          </p>
 
           <h1>
-            A CLEANER HOME.<br />
-            <span>A HAPPIER PET.</span>
+            PREMIUM PET GROOMING.
+            <br />
+            <span>BETTER EVERYDAY CARE.</span>
           </h1>
 
           <p className="heroText">
-            Discover a new standard in pet-hair care.
-            Thoughtful products and practical solutions
-            for the pets you love.
+            Discover HAOZEN&apos;s collection of pet grooming products, pet
+            grooming vacuum systems, dog grooming equipment and pet
+            hair-care accessories. HAOZEN ships to customers across
+            Europe and the United States. Contact our team to confirm
+            product availability and delivery details for your location.
           </p>
 
           <a href="#collection" className="goldButton">
@@ -281,7 +318,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
         <div className="heroImage">
           <img
             src="/products/HEADER.jpg"
-            alt="HAOZEN pet care collection"
+            alt="HAOZEN premium pet grooming and hair-care product collection"
           />
           <p>DISCOVER THE HAOZEN COLLECTION</p>
         </div>
@@ -310,20 +347,36 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
       <section className="collection" id="collection">
         <div className="sectionHeading">
           <p className="eyebrow">THE HAOZEN EXPERIENCE</p>
-          <h2>OUR PRODUCT COLLECTION</h2>
-          <p>Explore our selection of pet-care products.</p>
+
+          <h2>PET GROOMING &amp; HAIR CARE PRODUCTS</h2>
+
+          <p>
+            Explore HAOZEN pet grooming products, pet grooming vacuum
+            systems, dog grooming equipment, pet hair-care solutions
+            and grooming accessories. Our collection is available to
+            customers in Europe and the United States.
+          </p>
         </div>
 
         <div className="products">
           {products.map((product) => (
-            <article className="productCard" key={product.name}>
+            <article
+              className="productCard"
+              key={product.name}
+            >
               <div className="productImage">
                 <span className="tag">{product.tag}</span>
-                <img src={product.image} alt={product.name} />
+
+                <img
+                  src={product.image}
+                  alt={`${product.name} pet grooming and hair-care product by HAOZEN`}
+                  loading="lazy"
+                />
               </div>
 
               <div className="productInfo">
                 <h3>{product.name}</h3>
+
                 <p>{product.description}</p>
 
                 <div className="productBottom">
@@ -350,14 +403,28 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
       <section className="accessories" id="accessories">
         <div className="sectionHeading">
           <p className="eyebrow">THE DETAILS MATTER</p>
+
           <h2>GROOMING ACCESSORIES</h2>
-          <p>Explore useful tools for your pet-care routine.</p>
+
+          <p>
+            Discover pet grooming brushes, hair dryers, dematting combs
+            and grooming scissors to support your everyday dog and cat
+            grooming routine.
+          </p>
         </div>
 
         <div className="accessoryGrid">
           {accessories.map((item) => (
-            <article className="accessoryCard" key={item.name}>
-              <img src={item.image} alt={item.name} />
+            <article
+              className="accessoryCard"
+              key={item.name}
+            >
+              <img
+                src={item.image}
+                alt={`${item.name} for pet grooming and everyday pet care`}
+                loading="lazy"
+              />
+
               <h3>{item.name}</h3>
             </article>
           ))}
@@ -367,7 +434,9 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
       <section className="gallerySection" id="gallery">
         <div className="sectionHeading">
           <p className="eyebrow">THE WORLD OF HAOZEN</p>
+
           <h2>CARE IN EVERY DETAIL</h2>
+
           <p>
             Discover more of our pet-care collection and inspiration.
           </p>
@@ -378,9 +447,10 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
             <div className="galleryItem" key={image}>
               <img
                 src={image}
-                alt={`HAOZEN pet care gallery photograph ${index + 1}`}
+                alt={`HAOZEN pet grooming and hair-care collection gallery image ${index + 1}`}
                 loading="lazy"
               />
+
               <a
                 href={whatsappLink(
                   `Hello HAOZEN, I would like to enquire about the item shown in Gallery picture ${index + 1}.`
@@ -400,15 +470,17 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
         <p className="eyebrow">THE HAOZEN PHILOSOPHY</p>
 
         <h2>
-          BETTER CARE.<br />
+          BETTER CARE.
+          <br />
           <span>BEAUTIFULLY CONSIDERED.</span>
         </h2>
 
         <p>
-          We believe caring for pets and caring for your home
-          should go hand in hand. HAOZEN brings together
-          thoughtful product selection and a better everyday
-          pet-care experience.
+          HAOZEN brings together pet grooming products, hair-care
+          equipment and practical accessories for people who care
+          about their pets and their homes. Our collection is available
+          to customers in Europe and the United States, with delivery
+          details confirmed directly by our customer-care team.
         </p>
 
         <a href="#collection" className="goldButton">
@@ -418,32 +490,44 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
 
       <section className="contactSection" id="contact">
         <p className="eyebrow">WE ARE HERE TO HELP</p>
+
         <h2>CUSTOMER SERVICE</h2>
 
         <p>
-          Have a question about our products, orders or availability?
-          Complete our enquiry form and contact the HAOZEN customer-care team.
+          Have a question about our pet grooming products, an order
+          or delivery to Europe or the United States? Contact the
+          HAOZEN customer-care team for product availability,
+          order assistance and delivery information.
         </p>
 
         <div className="contactForm">
           <input
             type="text"
             placeholder="Your full name"
+            aria-label="Your full name"
             value={serviceName}
-            onChange={(event) => setServiceName(event.target.value)}
+            onChange={(event) =>
+              setServiceName(event.target.value)
+            }
           />
 
           <input
             type="text"
             placeholder="Your contact number"
+            aria-label="Your contact number"
             value={serviceContact}
-            onChange={(event) => setServiceContact(event.target.value)}
+            onChange={(event) =>
+              setServiceContact(event.target.value)
+            }
           />
 
           <textarea
             placeholder="How can we help you?"
+            aria-label="Your customer service enquiry"
             value={serviceMessage}
-            onChange={(event) => setServiceMessage(event.target.value)}
+            onChange={(event) =>
+              setServiceMessage(event.target.value)
+            }
           />
 
           <button
@@ -464,7 +548,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
           HAOZEN<span>.</span>
         </a>
 
-        <p>Elevating everyday pet care.</p>
+        <p>Premium pet grooming and hair-care products. Serving customers in Europe and the USA.</p>
 
         <div className="footerLinks">
           <a href="#collection">SHOP</a>
@@ -483,6 +567,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
           <section
             className="cartDrawer"
             onClick={(event) => event.stopPropagation()}
+            aria-label="Shopping bag"
           >
             <div className="cartHeader">
               <h2>YOUR SHOPPING BAG</h2>
@@ -490,6 +575,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
               <button
                 className="closeCart"
                 onClick={() => setCartOpen(false)}
+                aria-label="Close shopping bag"
               >
                 ×
               </button>
@@ -510,16 +596,26 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
               <>
                 <div className="cartItems">
                   {cartItems.map((item) => (
-                    <div className="cartItem" key={item.name}>
-                      <img src={item.image} alt={item.name} />
+                    <div
+                      className="cartItem"
+                      key={item.name}
+                    >
+                      <img
+                        src={item.image}
+                        alt={`${item.name} in your HAOZEN shopping bag`}
+                      />
 
                       <div className="cartItemInfo">
                         <h3>{item.name}</h3>
+
                         <p>${item.price} each</p>
 
                         <div className="quantityControls">
                           <button
-                            onClick={() => updateQuantity(item.name, -1)}
+                            onClick={() =>
+                              updateQuantity(item.name, -1)
+                            }
+                            aria-label={`Decrease ${item.name} quantity`}
                           >
                             −
                           </button>
@@ -527,7 +623,10 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                           <span>{item.quantity}</span>
 
                           <button
-                            onClick={() => updateQuantity(item.name, 1)}
+                            onClick={() =>
+                              updateQuantity(item.name, 1)
+                            }
+                            aria-label={`Increase ${item.name} quantity`}
                           >
                             +
                           </button>
@@ -554,6 +653,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                   <input
                     type="text"
                     placeholder="Your name"
+                    aria-label="Your name"
                     value={customerName}
                     onChange={(event) =>
                       setCustomerName(event.target.value)
@@ -563,6 +663,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                   <input
                     type="tel"
                     placeholder="Your contact number"
+                    aria-label="Your contact number"
                     value={customerContact}
                     onChange={(event) =>
                       setCustomerContact(event.target.value)
@@ -572,6 +673,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                   <input
                     type="text"
                     placeholder="Your delivery location"
+                    aria-label="Your delivery location"
                     value={customerLocation}
                     onChange={(event) =>
                       setCustomerLocation(event.target.value)
@@ -580,6 +682,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
 
                   <textarea
                     placeholder="Additional notes or bulk order requests"
+                    aria-label="Additional order information"
                     value={customerNote}
                     onChange={(event) =>
                       setCustomerNote(event.target.value)
@@ -588,6 +691,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
 
                   <div className="cartTotal">
                     <span>Total ({cartCount} items)</span>
+
                     <strong>${cartTotal}</strong>
                   </div>
 
@@ -614,13 +718,14 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                       <h3>CONTACT HAOZEN CUSTOMER CARE</h3>
 
                       <p>
-                        Have a question about a product or your order?
-                        Send us an enquiry.
+                        Have a question about a product, order or delivery
+                        to Europe or the United States? Send our team an enquiry.
                       </p>
 
                       <input
                         type="text"
                         placeholder="Your full name"
+                        aria-label="Customer service full name"
                         value={serviceName}
                         onChange={(event) =>
                           setServiceName(event.target.value)
@@ -630,6 +735,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                       <input
                         type="text"
                         placeholder="Your contact number"
+                        aria-label="Customer service contact number"
                         value={serviceContact}
                         onChange={(event) =>
                           setServiceContact(event.target.value)
@@ -638,6 +744,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
 
                       <textarea
                         placeholder="How can we help you?"
+                        aria-label="Customer service message"
                         value={serviceMessage}
                         onChange={(event) =>
                           setServiceMessage(event.target.value)
@@ -667,7 +774,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
       <button
         className="floatingBag"
         onClick={() => setCartOpen(true)}
-        aria-label="Open shopping bag"
+        aria-label={`Open shopping bag with ${cartCount} items`}
       >
         BAG ({cartCount})
       </button>
