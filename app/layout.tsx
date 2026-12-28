@@ -12,9 +12,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteTitle = "Premium Pet Grooming Products | HAOZEN";
+const siteTitle = "HAOZEN | Premium Pet Grooming Equipment & Accessories";
+
 const siteDescription =
-  "Shop HAOZEN premium pet grooming products, pet grooming vacuums, dog and cat grooming equipment, and accessories. We ship to customers in the United States and Canada.";
+  "Shop HAOZEN pet grooming vacuums, dog grooming equipment and cat grooming accessories. Premium-quality tools at affordable prices, with shipping across the USA and Canada.";
 
 const socialImage = {
   url: "/products/HEADER.jpg",
@@ -39,19 +40,18 @@ export const metadata: Metadata = {
 
   applicationName: "HAOZEN",
 
-  keywords: [
+    keywords: [
     "HAOZEN",
-    "HAOZEN online store",
-    "premium pet grooming products",
-    "pet grooming equipment",
-    "dog grooming products",
-    "cat grooming products",
     "pet grooming vacuum",
-    "pet hair care",
+    "dog grooming equipment",
+    "cat grooming accessories",
+    "pet grooming kit",
+    "pet hair removal tools",
+    "dog grooming brushes",
+    "pet dematting comb",
+    "pet grooming scissors",
+    "pet hair dryer",
     "pet grooming accessories",
-    "professional pet grooming equipment",
-    "dog hair care",
-    "pet care products",
   ],
 
   alternates: {
