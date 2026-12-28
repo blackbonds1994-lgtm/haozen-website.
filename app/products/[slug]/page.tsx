@@ -8,7 +8,7 @@ import styles from "./product.module.css";
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
 
-const shippingMessage = "HAOZEN ships to customers in the USA and Europe.";
+const shippingMessage = "HAOZEN ships to customers in the USA and Canada.";
 
 export const dynamicParams = false;
 

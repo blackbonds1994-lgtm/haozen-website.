@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next";
 import { productPages, productPath, siteUrl } from "@/lib/products";
 

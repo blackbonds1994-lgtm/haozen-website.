@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -13,6 +12,7 @@ type Product = {
   description: string;
   price: number;
   image: string;
+  imageAlt: string;
   tag: string;
 };
 
@@ -23,44 +23,50 @@ type CartItem = Product & {
 const products: Product[] = [
   {
     name: "HAOZEN PRO",
-    description: "Complete pet grooming vacuum system.",
+    description: "A pet grooming vacuum system for managing loose hair during grooming.",
     price: 249,
     image: "/products/Pet-Grooming-Vacuum-Cleaner.jpg",
+    imageAlt: "Pet grooming vacuum and attachments on display stands",
     tag: "FEATURED",
   },
   {
     name: "HAOZEN ONE",
-    description: "Cordless cleaning for everyday pet hair.",
+    description: "A cordless pet vacuum for picking up loose hair between grooming sessions.",
     price: 199,
     image: "/products/cordless-pet-vacuum1.webp",
+    imageAlt: "White cordless pet vacuum with brush attachments",
     tag: "EVERYDAY CARE",
   },
   {
     name: "HAOZEN CLEAN",
-    description: "A versatile pet vacuum cleaning system.",
+    description: "A pet vacuum system for cleaning up loose hair as part of your grooming routine.",
     price: 229,
     image: "/products/Pet-Vacuum-Cleaner.png",
+    imageAlt: "Pet vacuum with a clear canister, hose, and grooming attachments",
     tag: "PET CARE",
   },
   {
     name: "HAOZEN PRO EDITION",
-    description: "Explore our featured HAOZEN grooming product.",
+    description: "A pet grooming kit that brings brushes, scissors, and other tools together.",
     price: 249,
     image: "/products/haozen-pro.jpg",
+    imageAlt: "Open grooming kit with scissors, brushes, and other tools arranged inside",
     tag: "HAOZEN COLLECTION",
   },
   {
     name: "PET GROOMING SYSTEM",
-    description: "Discover another option for your pet-care routine.",
+    description: "A pet grooming system with attachments for your regular coat-care routine.",
     price: 229,
     image: "/products/a0aa7d70-9b01-4511-bfa8-d425906f2ba6.jpg",
+    imageAlt: "Pet grooming system with a flexible hose and attachments laid out below",
     tag: "GROOMING",
   },
   {
     name: "PET HAIR CARE",
-    description: "Practical equipment for everyday pet care.",
+    description: "Grooming equipment for everyday dog hair care and loose-hair cleanup.",
     price: 199,
     image: "/products/Pet-Grooming-Vacuum-Cleaner.jpg",
+    imageAlt: "Pet grooming vacuum and attachments on display stands",
     tag: "PET ESSENTIALS",
   },
 ];
@@ -69,42 +75,106 @@ const accessories = [
   {
     name: "Grooming Brush",
     image: "/products/Double-Sided-Pet-Grooming-Brus1.webp",
+    imageAlt: "Green and black double-sided grooming brush with its brush heads",
   },
   {
     name: "Pet Hair Dryer",
     image: "/products/pet-hair-dryer.png",
+    imageAlt: "White pet hair dryer with a flexible hose and separate nozzles",
   },
   {
     name: "Dematting Comb",
     image: "/products/Pet-Dematting-Comb1.jpg",
+    imageAlt: "Three green dematting combs with different tooth shapes",
   },
   {
     name: "Grooming Scissors",
     image: "/products/Pet-Grooming-Thinning-Scissor1.jpg",
+    imageAlt: "Silver grooming thinning scissors with blue finger rings",
   },
 ];
 
 const gallery = [
-  "/products/photo_2026-11-20_22-44-50.jpg",
-  "/products/photo_2026-11-20_22-45-35.jpg",
-  "/products/photo_2026-11-20_22-46-00.jpg",
-  "/products/photo_2026-11-20_22-46-46.jpg",
-  "/products/photo_2026-11-20_22-46-57.jpg",
-  "/products/photo_2026-11-21_07-58-52.jpg",
-  "/products/photo_2026-11-21_08-00-39.jpg",
-  "/products/photo_2026-11-21_08-00-45.jpg",
-  "/products/photo_2026-11-21_08-00-54.jpg",
-  "/products/photo_2026-11-21_08-01-05.jpg",
-  "/products/photo_2026-11-21_08-01-16.jpg",
-  "/products/photo_2026-11-21_08-01-25.jpg",
-  "/products/photo_2026-11-21_08-01-38.jpg",
-  "/products/photo_2026-11-21_08-04-05.jpg",
-  "/products/photo_2026-11-21_08-04-18.jpg",
-  "/products/photo_2026-11-21_08-04-32.jpg",
-  "/products/photo_2026-11-21_08-12-08.jpg",
-  "/products/web design.jpg",
-  "/products/web oet 4.jpg",
-  "/products/web pet 3.jpg",
+  {
+    image: "/products/photo_2026-11-20_22-44-50.jpg",
+    imageAlt: "Pet grooming vacuum with a flexible hose and a row of attachments",
+  },
+  {
+    image: "/products/photo_2026-11-20_22-45-35.jpg",
+    imageAlt: "Dog beside a handheld pet vacuum and its attachments",
+  },
+  {
+    image: "/products/photo_2026-11-20_22-46-00.jpg",
+    imageAlt: "Pet grooming vacuum attachments arranged in a row",
+  },
+  {
+    image: "/products/photo_2026-11-20_22-46-46.jpg",
+    imageAlt: "White cat beside a pet grooming vacuum against an orange backdrop",
+  },
+  {
+    image: "/products/photo_2026-11-20_22-46-57.jpg",
+    imageAlt: "Pet grooming vacuum with its hose and a stand holding attachments",
+  },
+  {
+    image: "/products/photo_2026-11-21_07-58-52.jpg",
+    imageAlt: "Blue pet water dispenser and pink dry-food dispenser",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-00-39.jpg",
+    imageAlt: "Cat wearing a purple harness and leash",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-00-45.jpg",
+    imageAlt: "Pink and white pet nail scissors next to their packaging",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-00-54.jpg",
+    imageAlt: "Paw balm with a pink label beside a close-up of a pet paw",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-01-05.jpg",
+    imageAlt: "Foaming paw cleaner bottle with a brush applicator",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-01-16.jpg",
+    imageAlt: "Silicone finger toothbrush shown with a cat and dog",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-01-25.jpg",
+    imageAlt: "Four handheld pet trimmers in pastel colors beside photos of paws",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-01-38.jpg",
+    imageAlt: "Pet shampoos, paw soap, and other pet care products on a wood surface",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-04-05.jpg",
+    imageAlt: "Pet grooming tools and coat care products arranged on a table",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-04-18.jpg",
+    imageAlt: "Dog beside a set of grooming brushes, combs, and scissors",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-04-32.jpg",
+    imageAlt: "Pet grooming brush, scissors, comb, and trimmer on a green mat",
+  },
+  {
+    image: "/products/photo_2026-11-21_08-12-08.jpg",
+    imageAlt: "Pet grooming brush, scissors, comb, and trimmer on a green mat",
+  },
+  {
+    image: "/products/web design.jpg",
+    imageAlt: "Person using a slicker brush on a dog beside a pet grooming vacuum",
+  },
+  {
+    image: "/products/web oet 4.jpg",
+    imageAlt: "Handheld pet hair remover being used on a sofa cushion",
+  },
+  {
+    image: "/products/web pet 3.jpg",
+    imageAlt: "Close-up of a deshedding brush being used on a light-colored coat",
+  },
 ];
 
 export default function Home() {
@@ -177,13 +247,22 @@ export default function Home() {
       return;
     }
 
-    if (!customerName.trim() || !customerContact.trim() || !customerLocation.trim()) {
-      alert("Please enter your name, contact number and delivery location.");
+    if (
+      !customerName.trim() ||
+      !customerContact.trim() ||
+      !customerLocation.trim()
+    ) {
+      alert(
+        "Please enter your name, contact number and delivery location."
+      );
       return;
     }
 
     const orderLines = cartItems
-      .map((item) => `${item.name} x ${item.quantity} = $${item.price * item.quantity}`)
+      .map(
+        (item) =>
+          `${item.name} x ${item.quantity} = $${item.price * item.quantity}`
+      )
       .join("\n");
 
     const message = `Hello HAOZEN, I would like to place an order.
@@ -203,18 +282,38 @@ ${customerNote.trim() || "None"}
 
 Please confirm availability, final pricing and delivery details. Thank you.`;
 
-    window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
+    window.open(
+      whatsappLink(message),
+      "_blank",
+      "noopener,noreferrer"
+    );
   }
 
   function submitCustomerService() {
-    if (!serviceName.trim() || !serviceContact.trim() || !serviceMessage.trim()) {
+    if (
+      !serviceName.trim() ||
+      !serviceContact.trim() ||
+      !serviceMessage.trim()
+    ) {
       alert("Please complete all customer service fields.");
       return;
     }
 
-    const message = `Hello HAOZEN Customer Service,\n\nName: ${serviceName.trim()}\nContact: ${serviceContact.trim()}\n\nMy enquiry:\n${serviceMessage.trim()}\n\nPlease assist me. Thank you.`;
+    const message = `Hello HAOZEN Customer Service,
 
-    window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
+Name: ${serviceName.trim()}
+Contact: ${serviceContact.trim()}
+
+My enquiry:
+${serviceMessage.trim()}
+
+Please assist me. Thank you.`;
+
+    window.open(
+      whatsappLink(message),
+      "_blank",
+      "noopener,noreferrer"
+    );
   }
 
   function closeMenu() {
@@ -224,7 +323,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
   return (
     <main>
       <div className="announcement">
-        THE FUTURE OF PET CARE HAS ARRIVED
+        HAOZEN PET GROOMING • WE SHIP TO THE USA &amp; Canada
       </div>
 
       <header className="header">
@@ -235,13 +334,16 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
         <button
           className="menuButton"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
         >
           ☰
         </button>
 
-        <nav className={menuOpen ? "nav open" : "nav"}>
+        <nav
+          className={menuOpen ? "nav open" : "nav"}
+          aria-label="Main navigation"
+        >
           <a href="#home" onClick={closeMenu}>HOME</a>
           <a href="#collection" onClick={closeMenu}>COLLECTION</a>
           <a href="#accessories" onClick={closeMenu}>ACCESSORIES</a>
@@ -253,6 +355,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
         <button
           className="cartButton"
           onClick={() => setCartOpen(true)}
+          aria-label={`Open shopping bag with ${cartCount} items`}
         >
           BAG ({cartCount})
         </button>
@@ -260,17 +363,20 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
 
       <section className="hero" id="home">
         <div className="heroContent">
-          <p className="eyebrow">PREMIUM PET CARE TECHNOLOGY</p>
+          <p className="eyebrow">
+            PREMIUM PET CARE TECHNOLOGY
+          </p>
 
           <h1>
-            A CLEANER HOME.<br />
-            <span>A HAPPIER PET.</span>
+            PREMIUM PET GROOMING.
+            <br />
+            <span>BETTER EVERYDAY CARE.</span>
           </h1>
 
           <p className="heroText">
-            Discover a new standard in pet-hair care.
-            Thoughtful products and practical solutions
-            for the pets you love.
+            Explore HAOZEN&apos;s premium pet grooming products for everyday
+            dog hair care, from pet grooming vacuums to brushes and combs.
+            HAOZEN ships to customers in the United States and Canada.
           </p>
 
           <a href="#collection" className="goldButton">
@@ -281,7 +387,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
         <div className="heroImage">
           <img
             src="/products/HEADER.jpg"
-            alt="HAOZEN pet care collection"
+            alt="A dog and cat beside a HAOZEN pet grooming vacuum in a living room"
           />
           <p>DISCOVER THE HAOZEN COLLECTION</p>
         </div>
@@ -310,20 +416,35 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
       <section className="collection" id="collection">
         <div className="sectionHeading">
           <p className="eyebrow">THE HAOZEN EXPERIENCE</p>
-          <h2>OUR PRODUCT COLLECTION</h2>
-          <p>Explore our selection of pet-care products.</p>
+
+          <h2>PET GROOMING &amp; HAIR CARE PRODUCTS</h2>
+
+          <p>
+            Explore professional dog grooming equipment alongside tools
+            for everyday coat care. Compare pet grooming vacuums, cordless
+            vacuums for loose pet hair, and grooming kits.
+          </p>
         </div>
 
         <div className="products">
           {products.map((product) => (
-            <article className="productCard" key={product.name}>
+            <article
+              className="productCard"
+              key={product.name}
+            >
               <div className="productImage">
                 <span className="tag">{product.tag}</span>
-                <img src={product.image} alt={product.name} />
+
+                <img
+                  src={product.image}
+                  alt={product.imageAlt}
+                  loading="lazy"
+                />
               </div>
 
               <div className="productInfo">
                 <h3>{product.name}</h3>
+
                 <p>{product.description}</p>
 
                 <div className="productBottom">
@@ -340,24 +461,32 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
             </article>
           ))}
         </div>
-
-        <p className="notice">
-          Product prices are provisional. Final prices and specifications
-          will be confirmed before launch.
-        </p>
       </section>
 
       <section className="accessories" id="accessories">
         <div className="sectionHeading">
           <p className="eyebrow">THE DETAILS MATTER</p>
-          <h2>GROOMING ACCESSORIES</h2>
-          <p>Explore useful tools for your pet-care routine.</p>
+
+          <h2>PET GROOMING ACCESSORIES</h2>
+
+          <p>
+            Find brushes, pet hair dryers, dematting combs, and grooming
+            scissors to round out your dog or cat&apos;s coat care routine.
+          </p>
         </div>
 
         <div className="accessoryGrid">
           {accessories.map((item) => (
-            <article className="accessoryCard" key={item.name}>
-              <img src={item.image} alt={item.name} />
+            <article
+              className="accessoryCard"
+              key={item.name}
+            >
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                loading="lazy"
+              />
+
               <h3>{item.name}</h3>
             </article>
           ))}
@@ -367,20 +496,24 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
       <section className="gallerySection" id="gallery">
         <div className="sectionHeading">
           <p className="eyebrow">THE WORLD OF HAOZEN</p>
+
           <h2>CARE IN EVERY DETAIL</h2>
+
           <p>
-            Discover more of our pet-care collection and inspiration.
+            See grooming tools, coat care products, and other pet essentials
+            up close. Ask us on WhatsApp about any item in the gallery.
           </p>
         </div>
 
         <div className="galleryGrid">
-          {gallery.map((image, index) => (
+          {gallery.map(({ image, imageAlt }, index) => (
             <div className="galleryItem" key={image}>
               <img
                 src={image}
-                alt={`HAOZEN pet care gallery photograph ${index + 1}`}
+                alt={imageAlt}
                 loading="lazy"
               />
+
               <a
                 href={whatsappLink(
                   `Hello HAOZEN, I would like to enquire about the item shown in Gallery picture ${index + 1}.`
@@ -400,15 +533,16 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
         <p className="eyebrow">THE HAOZEN PHILOSOPHY</p>
 
         <h2>
-          BETTER CARE.<br />
+          BETTER CARE.
+          <br />
           <span>BEAUTIFULLY CONSIDERED.</span>
         </h2>
 
         <p>
-          We believe caring for pets and caring for your home
-          should go hand in hand. HAOZEN brings together
-          thoughtful product selection and a better everyday
-          pet-care experience.
+          HAOZEN brings together equipment for grooming your pet and
+          accessories for the care they need between grooming sessions.
+          If you&apos;re ordering from the USA or Canada, our customer-care
+          team can help with delivery questions for your location.
         </p>
 
         <a href="#collection" className="goldButton">
@@ -418,32 +552,44 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
 
       <section className="contactSection" id="contact">
         <p className="eyebrow">WE ARE HERE TO HELP</p>
+
         <h2>CUSTOMER SERVICE</h2>
 
         <p>
-          Have a question about our products, orders or availability?
-          Complete our enquiry form and contact the HAOZEN customer-care team.
+          Have a question about our pet grooming products, an order
+          or delivery to Canada or the United States? Contact the
+          HAOZEN customer-care team for product availability,
+          order assistance and delivery information.
         </p>
 
         <div className="contactForm">
           <input
             type="text"
             placeholder="Your full name"
+            aria-label="Your full name"
             value={serviceName}
-            onChange={(event) => setServiceName(event.target.value)}
+            onChange={(event) =>
+              setServiceName(event.target.value)
+            }
           />
 
           <input
             type="text"
             placeholder="Your contact number"
+            aria-label="Your contact number"
             value={serviceContact}
-            onChange={(event) => setServiceContact(event.target.value)}
+            onChange={(event) =>
+              setServiceContact(event.target.value)
+            }
           />
 
           <textarea
             placeholder="How can we help you?"
+            aria-label="Your customer service enquiry"
             value={serviceMessage}
-            onChange={(event) => setServiceMessage(event.target.value)}
+            onChange={(event) =>
+              setServiceMessage(event.target.value)
+            }
           />
 
           <button
@@ -464,7 +610,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
           HAOZEN<span>.</span>
         </a>
 
-        <p>Elevating everyday pet care.</p>
+        <p>Premium pet grooming products. We ship to the USA and Canada.</p>
 
         <div className="footerLinks">
           <a href="#collection">SHOP</a>
@@ -483,6 +629,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
           <section
             className="cartDrawer"
             onClick={(event) => event.stopPropagation()}
+            aria-label="Shopping bag"
           >
             <div className="cartHeader">
               <h2>YOUR SHOPPING BAG</h2>
@@ -490,6 +637,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
               <button
                 className="closeCart"
                 onClick={() => setCartOpen(false)}
+                aria-label="Close shopping bag"
               >
                 ×
               </button>
@@ -510,16 +658,26 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
               <>
                 <div className="cartItems">
                   {cartItems.map((item) => (
-                    <div className="cartItem" key={item.name}>
-                      <img src={item.image} alt={item.name} />
+                    <div
+                      className="cartItem"
+                      key={item.name}
+                    >
+                      <img
+                        src={item.image}
+                        alt={`${item.name} in your HAOZEN shopping bag`}
+                      />
 
                       <div className="cartItemInfo">
                         <h3>{item.name}</h3>
+
                         <p>${item.price} each</p>
 
                         <div className="quantityControls">
                           <button
-                            onClick={() => updateQuantity(item.name, -1)}
+                            onClick={() =>
+                              updateQuantity(item.name, -1)
+                            }
+                            aria-label={`Decrease ${item.name} quantity`}
                           >
                             −
                           </button>
@@ -527,7 +685,10 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                           <span>{item.quantity}</span>
 
                           <button
-                            onClick={() => updateQuantity(item.name, 1)}
+                            onClick={() =>
+                              updateQuantity(item.name, 1)
+                            }
+                            aria-label={`Increase ${item.name} quantity`}
                           >
                             +
                           </button>
@@ -554,6 +715,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                   <input
                     type="text"
                     placeholder="Your name"
+                    aria-label="Your name"
                     value={customerName}
                     onChange={(event) =>
                       setCustomerName(event.target.value)
@@ -563,6 +725,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                   <input
                     type="tel"
                     placeholder="Your contact number"
+                    aria-label="Your contact number"
                     value={customerContact}
                     onChange={(event) =>
                       setCustomerContact(event.target.value)
@@ -572,6 +735,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                   <input
                     type="text"
                     placeholder="Your delivery location"
+                    aria-label="Your delivery location"
                     value={customerLocation}
                     onChange={(event) =>
                       setCustomerLocation(event.target.value)
@@ -580,6 +744,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
 
                   <textarea
                     placeholder="Additional notes or bulk order requests"
+                    aria-label="Additional order information"
                     value={customerNote}
                     onChange={(event) =>
                       setCustomerNote(event.target.value)
@@ -588,6 +753,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
 
                   <div className="cartTotal">
                     <span>Total ({cartCount} items)</span>
+
                     <strong>${cartTotal}</strong>
                   </div>
 
@@ -614,13 +780,14 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                       <h3>CONTACT HAOZEN CUSTOMER CARE</h3>
 
                       <p>
-                        Have a question about a product or your order?
-                        Send us an enquiry.
+                        Have a question about a product, order or delivery
+                        to Canada or the United States? Send our team an enquiry.
                       </p>
 
                       <input
                         type="text"
                         placeholder="Your full name"
+                        aria-label="Customer service full name"
                         value={serviceName}
                         onChange={(event) =>
                           setServiceName(event.target.value)
@@ -630,6 +797,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
                       <input
                         type="text"
                         placeholder="Your contact number"
+                        aria-label="Customer service contact number"
                         value={serviceContact}
                         onChange={(event) =>
                           setServiceContact(event.target.value)
@@ -638,6 +806,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
 
                       <textarea
                         placeholder="How can we help you?"
+                        aria-label="Customer service message"
                         value={serviceMessage}
                         onChange={(event) =>
                           setServiceMessage(event.target.value)
@@ -667,7 +836,7 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
       <button
         className="floatingBag"
         onClick={() => setCartOpen(true)}
-        aria-label="Open shopping bag"
+        aria-label={`Open shopping bag with ${cartCount} items`}
       >
         BAG ({cartCount})
       </button>
@@ -975,13 +1144,6 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
         .orderButton:hover {
           background: #c4a366;
           color: #171612;
-        }
-
-        .notice {
-          text-align: center;
-          color: #77736b;
-          font-size: 11px;
-          margin-top: 30px;
         }
 
         .accessoryGrid {
@@ -1619,12 +1781,6 @@ Please confirm availability, final pricing and delivery details. Thank you.`;
             padding: 10px 12px;
             font-size: 9px;
             letter-spacing: 1px;
-          }
-
-          .notice {
-            color: #aaa49a;
-            line-height: 1.7;
-            padding: 0 8px;
           }
 
           .accessoryGrid {

@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -13,6 +12,17 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = "Premium Pet Grooming Products | HAOZEN";
+const siteDescription =
+  "Shop HAOZEN premium pet grooming products, pet grooming vacuums, dog and cat grooming equipment, and accessories. We ship to customers in the United States and Canada.";
+
+const socialImage = {
+  url: "/products/HEADER.jpg",
+  width: 1200,
+  height: 800,
+  alt: "A dog and cat beside HAOZEN pet grooming equipment",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://hoazen.store"),
 
@@ -21,12 +31,11 @@ export const metadata: Metadata = {
   },
 
   title: {
-    default: "HAOZEN Online Store | Premium Pet Grooming Products",
+    default: siteTitle,
     template: "%s | HAOZEN",
   },
 
-  description:
-    "Discover HAOZEN premium pet grooming products, dog grooming equipment, pet hair care solutions and grooming accessories. Explore our products and order directly through WhatsApp.",
+  description: siteDescription,
 
   applicationName: "HAOZEN",
 
@@ -53,17 +62,17 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://hoazen.store/",
     siteName: "HAOZEN",
-    title: "HAOZEN Online Store | Premium Pet Grooming Products",
-    description:
-      "Explore HAOZEN premium pet grooming products, dog grooming equipment, pet hair care solutions and accessories. Discover our collection and order directly.",
+    title: siteTitle,
+    description: siteDescription,
+    images: [socialImage],
     locale: "en_US",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "HAOZEN Online Store | Premium Pet Grooming Products",
-    description:
-      "Discover HAOZEN pet grooming products, dog grooming equipment, hair care solutions and accessories.",
+    title: siteTitle,
+    description: siteDescription,
+    images: [socialImage],
   },
 
   robots: {
