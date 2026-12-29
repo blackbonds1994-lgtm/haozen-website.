@@ -531,25 +531,37 @@ Please assist me. Thank you.`;
       </section>
 
       <section className="story" id="about">
-        <p className="eyebrow">THE HAOZEN PHILOSOPHY</p>
+  <p className="eyebrow">THE HAOZEN STORY</p>
 
-        <h2>
-          BETTER CARE.
-          <br />
-          <span>BEAUTIFULLY CONSIDERED.</span>
-        </h2>
+  <h2>
+    THOUGHTFUL PRODUCTS.
+    <br />
+    <span>BETTER EVERYDAY CARE.</span>
+  </h2>
 
-        <p>
-          HAOZEN brings together equipment for grooming your pet and
-          accessories for the care they need between grooming sessions.
-          If you&apos;re ordering from the USA or Canada, our customer-care
-          team can help with delivery questions for your location.
-        </p>
+  <p>
+    HAOZEN is a pet accessories and equipment brand dedicated
+    to making everyday pet care more practical and convenient.
+    We bring together pet grooming equipment and accessories
+    designed for dog and cat owners who value quality,
+    functionality and affordability.
 
-        <a href="#collection" className="goldButton">
-          DISCOVER OUR COLLECTION
-        </a>
-      </section>
+    From pet grooming vacuum systems to everyday grooming
+    tools, our collection focuses on practical products that
+    help make caring for your pets easier.
+
+    Our goal is to make quality pet equipment more accessible
+    while helping pet owners create better everyday care routines.
+
+    We welcome customers from the United States and Canada
+    and provide customer-care assistance with orders and
+    delivery enquiries.
+  </p>
+
+  <a href="#collection" className="goldButton">
+    DISCOVER OUR COLLECTION
+  </a>
+</section>
 
       <section className="contactSection" id="contact">
         <p className="eyebrow">WE ARE HERE TO HELP</p>
