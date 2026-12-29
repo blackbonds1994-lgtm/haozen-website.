@@ -427,7 +427,7 @@ Please assist me. Thank you.`;
         </div>
 
         <div className="products">
-          {products.map((product) => (
+          {products.slice(0, 3).map((product, index) => (
             <article
               className="productCard"
               key={product.name}
@@ -446,6 +446,7 @@ Please assist me. Thank you.`;
                 <h3>{product.name}</h3>
 
                 <p>{product.description}</p>
+ <a className='viewProductLink' href={['/products/haozen-pro', '/products/haozen-one', '/products/haozen-clean'][index]}>VIEW PRODUCT</a>
 
                 <div className="productBottom">
                   <strong>${product.price}</strong>
@@ -1117,7 +1118,17 @@ Please assist me. Thank you.`;
           line-height: 1.6;
         }
 
-        .productBottom {
+        .viewProductLink {
+ display: inline-block;
+ margin-top: 12px;
+ color: #9b793e;
+ font-size: 10px;
+ font-weight: 700;
+ letter-spacing: 1.5px;
+ text-decoration: none;
+ }
+
+ .productBottom {
           display: flex;
           justify-content: space-between;
           align-items: center;

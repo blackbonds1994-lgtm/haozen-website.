@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
 
   applicationName: "HAOZEN",
 
-    keywords: [
+  keywords: [
     "HAOZEN",
     "pet grooming vacuum",
     "dog grooming equipment",
@@ -88,6 +89,27 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "HAOZEN",
+  url: "https://hoazen.store",
+  logo: "https://hoazen.store/products/HEADER.jpg",
+  description:
+    "HAOZEN offers premium-quality, affordable pet accessories and equipment.",
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "HAOZEN",
+  url: "https://hoazen.store",
+  publisher: {
+    "@type": "Organization",
+    name: "HAOZEN",
+  },
+};
+
 export default function RootLayout({
   children,
 }: LayoutProps<"/">) {
@@ -97,6 +119,18 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         {children}
       </body>
     </html>
