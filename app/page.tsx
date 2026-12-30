@@ -94,7 +94,7 @@ const accessories = [
   },
 ];
 
-const gallery = [
+const gallery: { image: string; title: string; imageAlt: string; album?: string }[] = [
   {
     image: "/products/photo_2026-11-20_22-44-50.jpg",
     title: "Pet Grooming Vacuum System",
@@ -180,6 +180,18 @@ const gallery = [
     title: "Pet Deshedding Brush",
     imageAlt: "Close-up of a deshedding brush being used on a light-colored coat",
   },
+  {
+    image: "/products/Cat bed and scratching post.jpg",
+    title: "Cat Bed & Scratching Post",
+    imageAlt: "Cat bed and scratching post for pet comfort",
+    album: "Pet Beds & Comfort",
+  },
+  {
+    image: "/products/Cat tree and accessories.jpg",
+    title: "Cat Tree & Accessories",
+    imageAlt: "Cat tree and accessories for climbing and resting",
+    album: "Pet Beds & Comfort",
+  },
 ];
 
 export default function Home() {
@@ -198,17 +210,17 @@ export default function Home() {
   const [serviceContact, setServiceContact] = useState("");
   const [serviceMessage, setServiceMessage] = useState("");
 
-  const galleryAlbums = ['All', 'Grooming Vacuums & Equipment', 'Grooming Tools & Accessories', 'Trimmers & Hair Removal', 'Feeding & Water Accessories', 'Harnesses & Walking Accessories', 'Pet Dental Accessories'];
+  const galleryAlbums = ['All', 'Grooming Vacuums & Equipment', 'Grooming Tools & Accessories', 'Trimmers & Hair Removal', 'Feeding & Water Accessories', 'Harnesses & Walking Accessories', 'Pet Dental Accessories', 'Pet Beds & Comfort'];
 
   const galleryWithAlbums = gallery.map((item, index) => ({
     ...item,
-    album:
-      index <= 4 ? 'Grooming Vacuums & Equipment' :
+    album: item.album ??
+      (index <= 4 ? 'Grooming Vacuums & Equipment' :
       index === 9 || index === 15 ? 'Trimmers & Hair Removal' :
       index === 5 ? 'Feeding & Water Accessories' :
       index === 6 ? 'Harnesses & Walking Accessories' :
       index === 8 ? 'Pet Dental Accessories' :
-      'Grooming Tools & Accessories',
+      'Grooming Tools & Accessories'),
     originalIndex: index,
   }));
 
@@ -489,6 +501,12 @@ Please assist me. Thank you.`;
               image: "/products/photo_2026-11-21_08-01-16.jpg",
               description: "Explore practical dental accessories for dogs and cats.",
               album: "Pet Dental Accessories",
+            },
+            {
+              title: "Pet Beds & Comfort",
+              image: "/products/Cat bed and scratching post.jpg",
+              description: "Discover comfortable resting spaces and climbing accessories for cats.",
+              album: "Pet Beds & Comfort",
             },
           ].map((item) => (
             <button
@@ -1020,16 +1038,15 @@ Please assist me. Thank you.`;
         }
 
         .hero {
-          min-height: 570px;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          align-items: center;
-          gap: 35px;
-          padding: 65px 8%;
-          background:
-            radial-gradient(ellipse at 75% 45%, #55452b55, transparent 48%),
-            #11110f;
-        }
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  padding: 75px 8%;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0.05)),
+    url("/products/HEADER.jpg") center center / cover no-repeat;
+}
 
         .eyebrow {
           color: #c4a366;
@@ -1074,8 +1091,8 @@ Please assist me. Thank you.`;
         }
 
         .heroImage {
-          text-align: center;
-        }
+  display: none;
+}
 
         .heroImage img {
           width: 100%;
