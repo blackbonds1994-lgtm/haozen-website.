@@ -13,11 +13,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteTitle = "HAOZEN | Premium Pet Grooming Equipment & Accessories";
+const siteTitle = "HAOZEN | Premium Pet Accessories & Equipment";
 
 const siteDescription =
-  "Shop HAOZEN pet grooming vacuums, dog grooming equipment and cat grooming accessories. Premium-quality tools at affordable prices, with shipping across the USA and Canada.";
-
+  "Discover HAOZEN premium-quality pet accessories and equipment, including grooming vacuums, dog grooming tools and cat accessories. Affordable prices with shipping across the USA and Canada.";
 const socialImage = {
   url: "/products/HEADER.jpg",
   width: 1200,
