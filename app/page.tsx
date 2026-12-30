@@ -97,88 +97,94 @@ const accessories = [
 const gallery = [
   {
     image: "/products/photo_2026-11-20_22-44-50.jpg",
+    title: "Pet Grooming Vacuum System",
     imageAlt: "Pet grooming vacuum with a flexible hose and a row of attachments",
   },
   {
     image: "/products/photo_2026-11-20_22-45-35.jpg",
+    title: "Grooming Vacuum in Use",
     imageAlt: "Dog beside a handheld pet vacuum and its attachments",
   },
   {
     image: "/products/photo_2026-11-20_22-46-00.jpg",
+    title: "Grooming Vacuum Attachments",
     imageAlt: "Pet grooming vacuum attachments arranged in a row",
   },
   {
     image: "/products/photo_2026-11-20_22-46-46.jpg",
+    title: "Pet Grooming Vacuum for Cats",
     imageAlt: "White cat beside a pet grooming vacuum against an orange backdrop",
   },
   {
     image: "/products/photo_2026-11-20_22-46-57.jpg",
+    title: "Complete Grooming Vacuum Setup",
     imageAlt: "Pet grooming vacuum with its hose and a stand holding attachments",
   },
   {
     image: "/products/photo_2026-11-21_07-58-52.jpg",
+    title: "Pet Feeding & Water Dispensers",
     imageAlt: "Blue pet water dispenser and pink dry-food dispenser",
   },
   {
     image: "/products/photo_2026-11-21_08-00-39.jpg",
+    title: "Pet Harness & Leash",
     imageAlt: "Cat wearing a purple harness and leash",
   },
   {
     image: "/products/photo_2026-11-21_08-00-45.jpg",
+    title: "Pet Nail Grooming Scissors",
     imageAlt: "Pink and white pet nail scissors next to their packaging",
   },
   {
-    image: "/products/photo_2026-11-21_08-00-54.jpg",
-    imageAlt: "Paw balm with a pink label beside a close-up of a pet paw",
-  },
-  {
-    image: "/products/photo_2026-11-21_08-01-05.jpg",
-    imageAlt: "Foaming paw cleaner bottle with a brush applicator",
-  },
-  {
     image: "/products/photo_2026-11-21_08-01-16.jpg",
+    title: "Pet Finger Toothbrush",
     imageAlt: "Silicone finger toothbrush shown with a cat and dog",
   },
   {
     image: "/products/photo_2026-11-21_08-01-25.jpg",
+    title: "Cordless Pet Trimmers",
     imageAlt: "Four handheld pet trimmers in pastel colors beside photos of paws",
   },
   {
-    image: "/products/photo_2026-11-21_08-01-38.jpg",
-    imageAlt: "Pet shampoos, paw soap, and other pet care products on a wood surface",
-  },
-  {
     image: "/products/photo_2026-11-21_08-04-05.jpg",
+    title: "Pet Grooming Tool Collection",
     imageAlt: "Pet grooming tools and coat care products arranged on a table",
   },
   {
     image: "/products/photo_2026-11-21_08-04-18.jpg",
+    title: "Dog Grooming Brush & Scissor Set",
     imageAlt: "Dog beside a set of grooming brushes, combs, and scissors",
   },
   {
     image: "/products/photo_2026-11-21_08-04-32.jpg",
+    title: "Pet Grooming Tools Set",
     imageAlt: "Pet grooming brush, scissors, comb, and trimmer on a green mat",
   },
   {
     image: "/products/photo_2026-11-21_08-12-08.jpg",
+    title: "Grooming Accessories Collection",
     imageAlt: "Pet grooming brush, scissors, comb, and trimmer on a green mat",
   },
   {
     image: "/products/web design.jpg",
+    title: "Slicker Brush in Use",
     imageAlt: "Person using a slicker brush on a dog beside a pet grooming vacuum",
   },
   {
     image: "/products/web oet 4.jpg",
+    title: "Pet Hair Remover",
     imageAlt: "Handheld pet hair remover being used on a sofa cushion",
   },
   {
     image: "/products/web pet 3.jpg",
+    title: "Pet Deshedding Brush",
     imageAlt: "Close-up of a deshedding brush being used on a light-colored coat",
   },
 ];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+ const [activeGalleryAlbum, setActiveGalleryAlbum] = useState("All");
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
@@ -192,6 +198,26 @@ export default function Home() {
   const [serviceContact, setServiceContact] = useState("");
   const [serviceMessage, setServiceMessage] = useState("");
 
+  const galleryAlbums = ['All', 'Grooming Vacuums & Equipment', 'Grooming Tools & Accessories', 'Trimmers & Hair Removal', 'Feeding & Water Accessories', 'Harnesses & Walking Accessories', 'Pet Dental Accessories'];
+
+  const galleryWithAlbums = gallery.map((item, index) => ({
+    ...item,
+    album:
+      index <= 4 ? 'Grooming Vacuums & Equipment' :
+      index === 9 || index === 15 ? 'Trimmers & Hair Removal' :
+      index === 5 ? 'Feeding & Water Accessories' :
+      index === 6 ? 'Harnesses & Walking Accessories' :
+      index === 8 ? 'Pet Dental Accessories' :
+      'Grooming Tools & Accessories',
+    originalIndex: index,
+  }));
+
+  const filteredGallery =
+    activeGalleryAlbum === 'All'
+      ? galleryWithAlbums
+      : galleryWithAlbums.filter(
+          (item) => item.album === activeGalleryAlbum
+        );
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -413,53 +439,83 @@ Please assist me. Thank you.`;
         </div>
       </section>
 
-      <section className="collection" id="collection">
+            <section className="collection" id="collection">
         <div className="sectionHeading">
           <p className="eyebrow">THE HAOZEN EXPERIENCE</p>
 
-          <h2>PET GROOMING &amp; HAIR CARE PRODUCTS</h2>
+          <h2>EXPLORE OUR PET COLLECTIONS</h2>
 
           <p>
-            Explore professional dog grooming equipment alongside tools
-            for everyday coat care. Compare pet grooming vacuums, cordless
-            vacuums for loose pet hair, and grooming kits.
+            Discover thoughtfully selected pet grooming equipment
+            and practical accessories for dogs and cats. Explore
+            our collections to find products that suit your needs.
           </p>
         </div>
 
-        <div className="products">
-          {products.slice(0, 3).map((product, index) => (
-            <article
-              className="productCard"
-              key={product.name}
+        <div className="collectionAlbums">
+          {[
+            {
+              title: "Grooming Vacuums & Equipment",
+              image: "/products/photo_2026-11-20_22-44-50.jpg",
+              description: "Discover complete grooming vacuum systems and equipment.",
+              album: "Grooming Vacuums & Equipment",
+            },
+            {
+              title: "Grooming Tools & Accessories",
+              image: "/products/photo_2026-11-21_08-04-18.jpg",
+              description: "Explore brushes, combs, scissors and everyday grooming tools.",
+              album: "Grooming Tools & Accessories",
+            },
+            {
+              title: "Trimmers & Hair Removal",
+              image: "/products/photo_2026-11-21_08-01-25.jpg",
+              description: "Browse cordless trimmers and practical hair-removal tools.",
+              album: "Trimmers & Hair Removal",
+            },
+            {
+              title: "Feeding & Water Accessories",
+              image: "/products/photo_2026-11-21_07-58-52.jpg",
+              description: "Explore practical feeding and water accessories for pets.",
+              album: "Feeding & Water Accessories",
+            },
+            {
+              title: "Harnesses & Walking Accessories",
+              image: "/products/photo_2026-11-21_08-00-39.jpg",
+              description: "Discover accessories for comfortable everyday walks.",
+              album: "Harnesses & Walking Accessories",
+            },
+            {
+              title: "Pet Dental Accessories",
+              image: "/products/photo_2026-11-21_08-01-16.jpg",
+              description: "Explore practical dental accessories for dogs and cats.",
+              album: "Pet Dental Accessories",
+            },
+          ].map((item) => (
+            <button
+              className="collectionAlbum"
+              key={item.title}
+              type="button"
+              onClick={() => {
+                setActiveGalleryAlbum(item.album);
+                document.getElementById("gallery")?.scrollIntoView({
+                  behavior: "smooth",
+                });
+              }}
             >
-              <div className="productImage">
-                <span className="tag">{product.tag}</span>
-
+              <div className="collectionAlbumImage">
                 <img
-                  src={product.image}
-                  alt={product.imageAlt}
+                  src={item.image}
+                  alt={item.title}
                   loading="lazy"
                 />
               </div>
 
-              <div className="productInfo">
-                <h3>{product.name}</h3>
-
-                <p>{product.description}</p>
- <a className='viewProductLink' href={['/products/haozen-pro', '/products/haozen-one', '/products/haozen-clean'][index]}>VIEW PRODUCT</a>
-
-                <div className="productBottom">
-                  <strong>${product.price}</strong>
-
-                  <button
-                    className="orderButton"
-                    onClick={() => addToCart(product)}
-                  >
-                    ORDER
-                  </button>
-                </div>
+              <div className="collectionAlbumInfo">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span>EXPLORE COLLECTION</span>
               </div>
-            </article>
+            </button>
           ))}
         </div>
       </section>
@@ -498,34 +554,47 @@ Please assist me. Thank you.`;
         <div className="sectionHeading">
           <p className="eyebrow">THE WORLD OF HAOZEN</p>
 
-          <h2>CARE IN EVERY DETAIL</h2>
+          <h2>PREMIUM PET ACCESSORIES &amp; EQUIPMENT</h2>
 
           <p>
-            See grooming tools, coat care products, and other pet essentials
-            up close. Ask us on WhatsApp about any item in the gallery.
+            Explore HAOZEN's collection of premium pet grooming tools, accessories, and practical equipment
+            for dogs and cats. Discover quality pet products available for delivery to the USA and Canada. Contact us on WhatsApp for enquiries.
           </p>
         </div>
 
-        <div className="galleryGrid">
-          {gallery.map(({ image, imageAlt }, index) => (
-            <div className="galleryItem" key={image}>
-              <img
-                src={image}
-                alt={imageAlt}
-                loading="lazy"
-              />
+        <div className="galleryFilters" role="group" aria-label="Filter gallery by category">
+          {galleryAlbums.map((album) => (
+            <button
+              key={album}
+              type="button"
+              className={activeGalleryAlbum === album ? "galleryFilter active" : "galleryFilter"}
+              aria-pressed={activeGalleryAlbum === album}
+              onClick={() => setActiveGalleryAlbum(album)}
+            >
+              {album}
+            </button>
+          ))}
+        </div>
 
-              <a
-                href={whatsappLink(
-                  `Hello HAOZEN, I would like to enquire about the item shown in Gallery picture ${index + 1}.`
-                )}
-                className="accessoryLink galleryEnquiryLink"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                ENQUIRE ABOUT THIS ITEM ↗
-              </a>
-            </div>
+        <div className="galleryGrid">
+          {filteredGallery.map(({ image, imageAlt, title, album, originalIndex }) => (
+            <article className="galleryItem" key={image}>
+              <div className="galleryImageFrame">
+                <img src={image} alt={imageAlt} loading="lazy" />
+              </div>
+              <div className="galleryCardInfo">
+                <span className="galleryAlbumLabel">{album}</span>
+                <h3>{title}</h3>
+                <a
+                  href={whatsappLink(`Hello HAOZEN, I would like to enquire about the item shown in Gallery picture ${originalIndex + 1}.`)}
+                  className="accessoryLink galleryEnquiryLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ENQUIRE ABOUT THIS ITEM
+                </a>
+              </div>
+            </article>
           ))}
         </div>
       </section>
@@ -1072,7 +1141,85 @@ Please assist me. Thank you.`;
           color: #77736b;
           font-size: 13px;
         }
+        .collectionAlbums {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 24px;
+          max-width: 1200px;
+          margin: 0 auto;
+        }
 
+        .collectionAlbum {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          padding: 0;
+          overflow: hidden;
+          text-align: left;
+          color: #f5f1e8;
+          background: #1d1c18;
+          border: 1px solid #c4a36655;
+          border-radius: 5px;
+          transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .collectionAlbum:hover {
+          transform: translateY(-5px);
+          border-color: #c4a366;
+        }
+
+        .collectionAlbumImage {
+          width: 100%;
+          aspect-ratio: 4 / 3;
+          padding: 14px;
+          background: #f1eee7;
+          overflow: hidden;
+        }
+
+        .collectionAlbumImage img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          transition: transform 0.5s ease;
+        }
+
+        .collectionAlbum:hover .collectionAlbumImage img {
+          transform: scale(1.04);
+        }
+
+        .collectionAlbumInfo {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 22px;
+        }
+
+        .collectionAlbumInfo h3 {
+          margin: 0 0 10px;
+          color: #f5f1e8;
+          font-family: Georgia, serif;
+          font-size: 19px;
+          font-weight: normal;
+          line-height: 1.4;
+        }
+
+        .collectionAlbumInfo p {
+          min-height: 42px;
+          margin: 0 0 20px;
+          color: #aaa49a;
+          font-size: 12px;
+          line-height: 1.7;
+        }
+
+        .collectionAlbumInfo span {
+          margin-top: auto;
+          color: #c4a366;
+          font-size: 10px;
+          font-weight: bold;
+          letter-spacing: 1.5px;
+        }
         .products {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
@@ -1202,49 +1349,123 @@ Please assist me. Thank you.`;
         }
 
         .gallerySection {
-          padding: 85px 7%;
+          padding: 90px 7%;
           background: #151411;
           color: #f5f1e8;
         }
 
         .gallerySection .sectionHeading > p:last-child {
           color: #aaa49a;
+          max-width: 760px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .galleryFilters {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px;
+          margin: 35px auto 32px;
+        }
+
+        .galleryFilter {
+          border: 1px solid #c4a36666;
+          background: transparent;
+          color: #d7c8a8;
+          padding: 11px 18px;
+          font: inherit;
+          font-size: 12px;
+          letter-spacing: 0.7px;
+          cursor: pointer;
+          transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .galleryFilter:hover,
+        .galleryFilter.active {
+          background: #c4a366;
+          border-color: #c4a366;
+          color: #171510;
         }
 
         .galleryGrid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 14px;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 20px;
         }
 
         .galleryItem {
           overflow: hidden;
-          background: #24221d;
+          background: #201e19;
           border: 1px solid #c4a36633;
+          border-radius: 5px;
           display: flex;
           flex-direction: column;
           min-width: 0;
+          transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .galleryItem:hover {
+          border-color: #c4a366aa;
+          transform: translateY(-4px);
+        }
+
+        .galleryImageFrame {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          aspect-ratio: 1 / 1;
+          padding: 12px;
+          background: #f4f0e8;
+          overflow: hidden;
         }
 
         .galleryItem img {
           display: block;
           width: 100%;
-          aspect-ratio: 1 / 1;
-          height: auto;
-          object-fit: cover;
+          height: 100%;
+          object-fit: contain;
           transition: transform 0.5s ease;
         }
 
-        .galleryEnquiryLink {
-          align-self: center;
-          text-align: center;
-          padding: 12px 8px;
-          margin: 0;
-          line-height: 1.5;
+        .galleryItem:hover img {
+          transform: scale(1.035);
         }
 
-        .galleryItem:hover img {
-          transform: scale(1.06);
+        .galleryCardInfo {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 17px;
+        }
+
+        .galleryAlbumLabel {
+          color: #c4a366;
+          font-size: 10px;
+          font-weight: bold;
+          letter-spacing: 1.1px;
+          line-height: 1.5;
+          text-transform: uppercase;
+        }
+
+        .galleryCardInfo h3 {
+          color: #f5f1e8;
+          font-family: Georgia, serif;
+          font-size: 16px;
+          font-weight: normal;
+          line-height: 1.5;
+          margin: 9px 0 16px;
+        }
+
+        .galleryEnquiryLink {
+          align-self: stretch;
+          text-align: center;
+          padding: 12px 8px;
+          margin: auto 0 0;
+          line-height: 1.5;
+          font-size: 10px;
         }
 
         .story {
@@ -1738,7 +1959,36 @@ Please assist me. Thank you.`;
             color: #aaa49a;
             line-height: 1.7;
           }
+.collectionAlbums {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 
+.collectionAlbumImage {
+  aspect-ratio: 1 / 1;
+  padding: 7px;
+}
+
+.collectionAlbumInfo {
+  padding: 12px 10px;
+}
+
+.collectionAlbumInfo h3 {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.collectionAlbumInfo p {
+  min-height: 55px;
+  font-size: 10px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.collectionAlbumInfo span {
+  font-size: 8px;
+  letter-spacing: 0.7px;
+}
           .products {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
@@ -1828,13 +2078,49 @@ Please assist me. Thank you.`;
             color: #f5f1e8;
           }
 
+          .galleryFilters {
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0 0 10px;
+            margin: 25px 0;
+            scrollbar-width: thin;
+          }
+
+          .galleryFilter {
+            flex: 0 0 auto;
+            padding: 10px 13px;
+            font-size: 10px;
+            white-space: nowrap;
+          }
+
           .galleryGrid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
+            gap: 12px;
           }
 
           .galleryItem {
             min-width: 0;
+          }
+
+          .galleryImageFrame {
+            padding: 6px;
+          }
+
+          .galleryCardInfo {
+            padding: 10px 9px;
+          }
+
+          .galleryAlbumLabel {
+            font-size: 8px;
+            letter-spacing: 0.6px;
+          }
+
+          .galleryCardInfo h3 {
+            font-size: 12px;
+            line-height: 1.4;
+            margin: 7px 0 12px;
           }
 
           .galleryEnquiryLink {
