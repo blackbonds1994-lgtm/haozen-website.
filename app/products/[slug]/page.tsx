@@ -88,33 +88,28 @@ export default async function ProductPage({
 
   const productUrl = siteUrl(productPath(slug));
 
-  const jsonLd = {
+    const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-
     name: product.name,
     brand: {
       "@type": "Brand",
-     
-    name: "HAOZEN",
-  },
-
-  description: product.description,
-  image: [siteUrl(product.image)],
-
-  offers: {
-    "@type": "Offer",
-    url: productUrl,
-    priceCurrency: "USD",
-    price: product.price,
-    seller: {
-      "@type": "Organization",
       name: "HAOZEN",
     },
-  },
-};
-
-
+    description: product.description,
+    image: [siteUrl(product.image)],
+    offers: {
+      "@type": "Offer",
+      url: productUrl,
+      priceCurrency: "USD",
+      price: product.price,
+      availability: "https://schema.org/InStock",
+      seller: {
+        "@type": "Organization",
+        name: "HAOZEN",
+      },
+    },
+  };
   return (
     <div className={styles.page}>
       <script
