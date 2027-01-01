@@ -1,10 +1,10 @@
 
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { productPages, productPath, siteUrl } from "@/lib/products";
 import { whatsappLink } from "@/lib/whatsapp";
+import ProductGallery from "./ProductGallery";
 import styles from "./product.module.css";
 
 type ProductPageProps = {
@@ -39,6 +39,7 @@ export async function generateMetadata({
   const title = product.seoTitle;
   const description = `${product.name}: ${product.description} ${shippingMessage}`;
   const url = siteUrl(productPath(slug));
+
   const image = {
     url: siteUrl(product.image),
     alt: product.imageAlt,
@@ -88,7 +89,7 @@ export default async function ProductPage({
 
   const productUrl = siteUrl(productPath(slug));
 
-    const jsonLd = {
+  const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
@@ -96,8 +97,11 @@ export default async function ProductPage({
       "@type": "Brand",
       name: "HAOZEN",
     },
-    description: product.description,
-    image: [siteUrl(product.image)],
+    description: product.longDescription,
+    image: [
+      siteUrl(product.image),
+      ...product.gallery.map((photo) => siteUrl(photo.src)),
+    ],
     offers: {
       "@type": "Offer",
       url: productUrl,
@@ -110,6 +114,19 @@ export default async function ProductPage({
       },
     },
   };
+
+  const galleryProps = {
+    mainImage: {
+      src: product.image,
+      alt: product.imageAlt,
+    },
+    gallery: product.gallery,
+    productName: product.name,
+    productDescription: product.description,
+    productPrice: product.price,
+    orderUrl,
+  };
+
   return (
     <div className={styles.page}>
       <script
@@ -147,29 +164,23 @@ export default async function ProductPage({
           <span aria-hidden="true">←</span>
           Back to the collection
         </Link>
+
         <article className={styles.detail}>
-          <div className={styles.imageFrame}>
-            <Image
-              src={product.image}
-              alt={product.imageAlt}
-              className={styles.image}
-              fill
-              sizes="(max-width: 720px) 90vw, (max-width: 1220px) 49vw, 580px"
-              priority
-            />
-          </div>
+          <ProductGallery
+            {...galleryProps}
+            variant="main"
+          />
 
           <div className={styles.info}>
             <p className={styles.eyebrow}>
               {product.tag}
             </p>
 
-            <h1>
-  {product.name}
-</h1>
+            <h1>{product.name}</h1>
+
             <p className={styles.description}>
-  {product.description}
-</p>
+              {product.description}
+            </p>
 
             <div className={styles.purchase}>
               <p className={styles.price}>
@@ -209,6 +220,32 @@ export default async function ProductPage({
             </div>
           </div>
         </article>
+
+        <section className={styles.overview}>
+          <h2 className={styles.sectionTitle}>
+            Discover {product.name}
+          </h2>
+
+          <p className={styles.overviewText}>
+            {product.longDescription}
+          </p>
+        </section>
+
+        <section className={styles.gallery}>
+          <h2 className={styles.sectionTitle}>
+            {product.name} Product Gallery
+          </h2>
+
+          <p className={styles.overviewText}>
+            Explore the product from different angles and discover
+            its presentation and equipment.
+          </p>
+
+          <ProductGallery
+            {...galleryProps}
+            variant="gallery"
+          />
+        </section>
       </main>
     </div>
   );

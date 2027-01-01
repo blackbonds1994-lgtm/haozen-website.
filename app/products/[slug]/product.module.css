@@ -284,3 +284,73 @@
     transition: none;
   }
 }
+
+/* Product overview and dedicated image gallery */
+
+.overview {
+  margin-top: 65px;
+  padding: 35px;
+  border: 1px solid #c4a36635;
+  background: #ffffff05;
+}
+
+.sectionTitle {
+  margin-bottom: 18px;
+  color: var(--product-gold-light);
+  font-size: 25px;
+  letter-spacing: 1px;
+}
+
+.overviewText {
+  max-width: 850px;
+  color: #ddd4c3;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.gallery {
+  margin-top: 55px;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.galleryItem {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid #c4a36645;
+  background: #e9e5dc;
+}
+
+.galleryImage {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.galleryItem:hover .galleryImage {
+  transform: scale(1.035);
+}
+
+@media (max-width: 720px) {
+  .overview {
+    margin-top: 42px;
+    padding: 23px;
+  }
+
+  .sectionTitle {
+    font-size: 21px;
+  }
+
+  .gallery {
+    margin-top: 40px;
+  }
+
+  .galleryGrid {
+    gap: 11px;
+  }
+}

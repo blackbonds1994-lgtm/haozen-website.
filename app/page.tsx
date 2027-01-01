@@ -536,6 +536,51 @@ Please assist me. Thank you.`;
             </button>
           ))}
         </div>
+        <div className="sectionHeading" style={{ marginTop: "65px" }}>
+          <p className="eyebrow">THE HAOZEN COLLECTION</p>
+          <h2>DISCOVER OUR PRODUCTS</h2>
+        </div>
+
+        <div className="products">
+          {products.slice(0, 3).map((product, index) => {
+            const slug = ["haozen-pro", "haozen-one", "haozen-clean"][index];
+
+            return (
+              <article className="productCard" key={slug}>
+                <div className="productImage">
+                  <span className="tag">{product.tag}</span>
+                  <a href={`/products/${slug}`}>
+                    <img
+                      src={product.image}
+                      alt={product.imageAlt}
+                      loading="lazy"
+                    />
+                  </a>
+                </div>
+
+                <div className="productInfo">
+                  <h3>
+                    <a href={`/products/${slug}`}>
+                      {product.name}
+                    </a>
+                  </h3>
+
+                  <p>{product.description}</p>
+
+                  <div className="productBottom">
+                    <strong>${product.price} USD</strong>
+                    <a
+                      href={`/products/${slug}`}
+                      className="viewProductLink"
+                    >
+                      VIEW PRODUCT →
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </section>
 
       <section className="accessories" id="accessories">
@@ -1909,11 +1954,20 @@ Please assist me. Thank you.`;
           }
 
           .hero {
-            grid-template-columns: 1fr;
-            gap: 28px;
-            padding: 48px 6%;
-            text-align: center;
-          }
+  grid-template-columns: 1fr;
+  gap: 28px;
+  min-height: 680px;
+  padding: 48px 6%;
+  text-align: center;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,0.18),
+      rgba(0,0,0,0.62)
+    ),
+    url("/products/HEADER.jpg") center center / contain no-repeat;
+  background-color: #11110f;
+}
 
           .hero h1 {
             font-size: clamp(34px, 9vw, 48px);
