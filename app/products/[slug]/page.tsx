@@ -12,7 +12,7 @@ type ProductPageProps = {
 };
 
 const shippingMessage =
-  "HAOZEN ships to customers in the USA and Canada.";
+  "Affordable international shipping. HAOZEN aims to keep shipping costs as affordable as possible. Shipping fees and estimated delivery times are confirmed individually through WhatsApp before payment.";
 
 export const dynamicParams = false;
 
@@ -108,6 +108,13 @@ export default async function ProductPage({
       priceCurrency: "USD",
       price: product.price,
       availability: "https://schema.org/InStock",
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: ["US", "CA"],
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 30,
+      },
       seller: {
         "@type": "Organization",
         name: "HAOZEN",

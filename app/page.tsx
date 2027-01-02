@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { whatsappLink } from "@/lib/whatsapp";
 
-const WHATSAPP_NUMBER = "855966879169";
-
-const whatsappLink = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 type Product = {
   name: string;
@@ -412,9 +409,10 @@ Please assist me. Thank you.`;
           </h1>
 
           <p className="heroText">
-            Explore HAOZEN&apos;s premium pet grooming products for everyday
-            dog hair care, from pet grooming vacuums to brushes and combs.
-            HAOZEN ships to customers in the United States and Canada.
+            Explore HAOZEN&apos;s premium pet accessories and equipment, thoughtfully
+            selected to make everyday life with dogs and cats easier. Discover
+            practical grooming tools, pet essentials and innovative equipment.
+            Affordable international shipping to customers in the United States and Canada.
           </p>
 
           <a href="#collection" className="goldButton">
@@ -685,9 +683,7 @@ Please assist me. Thank you.`;
     Our goal is to make quality pet equipment more accessible
     while helping pet owners create better everyday care routines.
 
-    We welcome customers from the United States and Canada
-    and provide customer-care assistance with orders and
-    delivery enquiries.
+    We welcome customers from the United States and Canada and aim to keep international shipping costs affordable. Shipping fees and estimated delivery times are confirmed individually through WhatsApp before payment.
   </p>
 
   <a href="#collection" className="goldButton">
@@ -701,10 +697,7 @@ Please assist me. Thank you.`;
         <h2>CUSTOMER SERVICE</h2>
 
         <p>
-          Have a question about our pet grooming products, an order
-          or delivery to Canada or the United States? Contact the
-          HAOZEN customer-care team for product availability,
-          order assistance and delivery information.
+          Have a question about our pet accessories and equipment, an order or delivery to the United States or Canada? Contact the HAOZEN customer-care team for product availability, order assistance, affordable shipping costs and estimated delivery times before payment.
         </p>
 
         <div className="contactForm">
