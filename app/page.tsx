@@ -1955,20 +1955,21 @@ Please assist me. Thank you.`;
 
           .hero {
   grid-template-columns: 1fr;
-  gap: 28px;
-  min-height: 680px;
-  padding: 48px 6%;
+  gap: 20px;
+  min-height: 560px;
+  padding: 65px 6% 55px;
   text-align: center;
+  align-content: center;
   background:
     linear-gradient(
       180deg,
-      rgba(0,0,0,0.18),
-      rgba(0,0,0,0.62)
+      rgba(0,0,0,0.48),
+      rgba(0,0,0,0.38),
+      rgba(0,0,0,0.72)
     ),
-    url("/products/HEADER.jpg") center center / contain no-repeat;
+    url("/products/HEADER.jpg") center center / cover no-repeat;
   background-color: #11110f;
 }
-
           .hero h1 {
             font-size: clamp(34px, 9vw, 48px);
           }
